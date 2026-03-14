@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Guess the Number</title>
+<style>
+body{
+font-family: Arial;
+text-align:center;
+margin-top:100px;
+}
+button{
+padding:10px 20px;
+font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Guess the Number Game</h2>
+<p>I have chosen a number between 1 and 100</p>
+
+<input type="number" id="guess" placeholder="Enter your guess">
+<button onclick="check()">Guess</button>
+
+<p id="result"></p>
+
+<script>
+
+let number = Math.floor(Math.random()*100)+1;
+
+function check(){
+let guess = document.getElementById("guess").value;
+let result = document.getElementById("result");
+
+if(guess == number){
+result.innerHTML = "🎉 Congratulations! You guessed correctly!";
+}
+else if(guess < number){
+result.innerHTML = "Too low! Try again";
+}
+else{
+result.innerHTML = "Too high! Try again";
+}
+}
+
+</script>
+
+</body>
+</html>
